@@ -1,0 +1,28 @@
+{
+  "name": "site-search-mcp",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server for searching Amazon and other sites through search APIs, the eBay API and pages you save yourself.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "pack": "npm run build && mcpb validate bundle/manifest.json && mcpb pack bundle release/site-search.mcpb"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "esbuild": "^0.28.2"
+  },
+  "config": {
+    "repo": "Crazy240sx/site-search"
+  }
+}

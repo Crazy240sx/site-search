@@ -1,0 +1,121 @@
+{
+  "manifest_version": "0.3",
+  "name": "site-search",
+  "display_name": "Site Search",
+  "version": "0.0.0",
+  "description": "Search Amazon and other sites Claude can't open, and read pages you save from your own browser.",
+  "author": {
+    "name": "Site Search"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.cjs"
+      ],
+      "env": {
+        "TAVILY_API_KEY": "${user_config.tavily_api_key}",
+        "BRAVE_API_KEY": "${user_config.brave_api_key}",
+        "EBAY_CLIENT_ID": "${user_config.ebay_client_id}",
+        "EBAY_CLIENT_SECRET": "${user_config.ebay_client_secret}",
+        "SAVED_PAGES_DIR": "${user_config.saved_pages_dir}",
+        "DOWNLOADS_DIR": "${user_config.downloads_dir}",
+        "AUTO_UPDATE": "${user_config.auto_update}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_site",
+      "description": "Search one website by its address"
+    },
+    {
+      "name": "search_products",
+      "description": "Find products on Amazon, another shop, or eBay"
+    },
+    {
+      "name": "get_amazon_product",
+      "description": "Look up one Amazon product by link or ASIN"
+    },
+    {
+      "name": "read_lookup_log",
+      "description": "Show why an Amazon product lookup failed"
+    },
+    {
+      "name": "list_saved_pages",
+      "description": "List pages you saved for Claude"
+    },
+    {
+      "name": "read_saved_page",
+      "description": "Read a page you saved for Claude"
+    },
+    {
+      "name": "check_setup",
+      "description": "Show which sources are set up"
+    }
+  ],
+  "user_config": {
+    "tavily_api_key": {
+      "type": "string",
+      "title": "Tavily key",
+      "description": "Free at tavily.com, no card needed. Covers 1,000 searches a month.",
+      "sensitive": true,
+      "required": false
+    },
+    "brave_api_key": {
+      "type": "string",
+      "title": "Brave Search key (optional)",
+      "description": "Backup used when Tavily fails or runs out. Brave asks for a card.",
+      "sensitive": true,
+      "required": false
+    },
+    "ebay_client_id": {
+      "type": "string",
+      "title": "eBay App ID (optional)",
+      "description": "From developer.ebay.com. Adds live eBay prices.",
+      "sensitive": true,
+      "required": false
+    },
+    "ebay_client_secret": {
+      "type": "string",
+      "title": "eBay Cert ID (optional)",
+      "description": "The secret that goes with the eBay App ID.",
+      "sensitive": true,
+      "required": false
+    },
+    "saved_pages_dir": {
+      "type": "directory",
+      "title": "Saved pages folder",
+      "description": "Where you save web pages for Claude to read.",
+      "default": "${HOME}/Claude Pages",
+      "required": false
+    },
+    "downloads_dir": {
+      "type": "directory",
+      "title": "Downloads folder",
+      "description": "Where your browser puts pages from the Save for Claude button. Only files whose names start with claude-page- are read.",
+      "default": "${HOME}/Downloads",
+      "required": false
+    },
+    "auto_update": {
+      "type": "boolean",
+      "title": "Update automatically",
+      "description": "Get new versions from the GitHub repository when Claude starts.",
+      "default": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "tools_generated": true
+}
